@@ -53,7 +53,7 @@ Notice a few things here:
 
 - `--proxy` or `x` is used for proxy. Here, we use it for the URL of Web Unblocker
 - `--insecure` or the equivalent `-k` is required for Web Unblocker to work
-- `--proxy-user` or `-U` is used for the proxy user and password. If you don't have one, sign up for a [free trial](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=web-unblocker&groupid=877).
+- `--proxy-user` or `-U` is used for the proxy user and password. If you don't have one, sign up for [Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=web-unblocker&groupid=877). To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
 
 If you are observing low success rates or retrieve empty content, please try adding additional `"x-oxylabs-render: html"` header with your request.
 
