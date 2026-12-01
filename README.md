@@ -1,6 +1,6 @@
 # Web Unblocker
 
-[![Web unblocker](https://raw.githubusercontent.com/oxylabs/web-unblocker/refs/heads/main/Web-Unblocker-1090x275.png)](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=web-unblocker&utm_campaign=banner&groupid=877)
+[![web-unblocker](https://raw.githubusercontent.com/oxylabs/web-unblocker/refs/heads/main/oxylabs-banner.png)](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=web-unblocker&utm_campaign=banner&groupid=877)
 
 <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-unblocker&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/🚀_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
 <a href="https://developers.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-unblocker&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/📚_Documentation-4A90E2?style=for-the-badge" alt="Documentation"></a>
