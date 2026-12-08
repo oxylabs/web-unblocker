@@ -13,22 +13,40 @@
   - [InsecureRequestWarning](#insecurerequestwarning)
 - [Scraping Google Search Results](#scraping-google-search-results)
   - [Sample Python Script](#sample-python-script)
-  - [Using Web Unblocker](#using-web-unblocker-1)
+  - [Using Web Unblocker](#using-web-unblocker)
     - [Using the Same IP](#using-the-same-ip)
     - [Using the Same Location](#using-the-same-location)
     - [Sending Custom Headers](#sending-custom-headers)
     - [Rendering and Screenshots](#rendering-and-screenshots)
 - [Scraping Amazon](#scraping-amazon)
     - [Sample Python Script](#sample-python-script-1)
-  - [Using Web Unblocker](#using-web-unblocker-2)
+  - [Using Web Unblocker](#using-web-unblocker-1)
     - [Sending Custom Headers](#sending-custom-headers-1)
     - [Rendering](#rendering)
     - [Setting the ZIP code or the location](#setting-the-zip-code-or-the-location)
 - [Conclusion](#conclusion)
+- [What is Web Unblocker?](#what-is-web-unblocker)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is Web Unblocker?
+
+Web Unblocker is an AI-powered proxy that sits at `unblock.oxylabs.io:60000` and handles the part of
+scraping that normally breaks: proxy selection and rotation, browser fingerprinting, JavaScript
+rendering, retries and session handling. You point an ordinary HTTP client at it as a proxy, and the
+page comes back.
+
+Because it speaks the proxy protocol, adopting it is usually a two-line change — a proxy URL and
+credentials — rather than a rewrite. Rendering is requested with the `x-oxylabs-render` header,
+which returns either HTML or a PNG screenshot, and geo-location with `x-oxylabs-geo-location`. It is
+not designed to be driven by a headless browser of your own.
 
 ## Introduction
 
-[Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=web-unblocker&groupid=877) is an AI-powered proxy solution capable of bypassing sophisticated anti-bot systems.
+[Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=web-unblocker&groupid=877) is an AI-powered proxy solution that maintains reliable access to websites running sophisticated anti-bot systems.
 
 Web Unblocker has the following features:
 
@@ -112,7 +130,7 @@ If you run this code with Python a few times, you’ll be blocked by Google.
 
 ### Using Web Unblocker
 
-The easiest solution to bypass all possible bans is to use Web Unblocker. Add the following lines to use Web Unblocker, just like you would use proxies.
+The easiest way to keep access working is to use Web Unblocker. Add the following lines to use Web Unblocker, just like you would use proxies.
 
 ```python
 proxies = {
@@ -241,7 +259,7 @@ print(response.text)
 
 ### Using Web Unblocker
 
-The easiest solution to bypass all the bans is to use the Web Unblocker.
+The easiest way to keep access working is to use the Web Unblocker.
 
 Add the following lines to use the Web Unlcoker, just like you would use proxies.
 
@@ -352,3 +370,60 @@ Learn more about [Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_s
 Also, check this tutorial on [pypi](https://pypi.org/project/web-unblocker/)
 
 If you face any problems, reach out to support.
+
+## Practical use cases
+
+| Use case | What Web Unblocker takes care of |
+| --- | --- |
+| Pages that return a challenge to plain requests | Proxy choice, fingerprinting and retries, before you see the response |
+| JavaScript-rendered content | Built-in rendering, requested with `x-oxylabs-render: html` |
+| Visual checks and ad verification | `x-oxylabs-render: png`, returning a screenshot of the rendered page |
+| Market-specific pricing | `x-oxylabs-geo-location`, so the page is fetched from the right country |
+| Migrating an existing scraper | It behaves like a proxy, so the change is the endpoint and credentials |
+| Multi-step flows | Session stickiness and reusable cookies, with POST requests supported |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **One of the largest proxy pools on the market:** 175M+ residential IPs across 195 countries, with country, city, state, ZIP, ASN and coordinate-level targeting.
+- **Stability you can plan around:** an average 99.9% uptime, with 24/7 system maintenance by in-house engineers.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-unblocker/pricing?utm_source=github&utm_medium=referral&utm_content=web-unblocker&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+## FAQ
+
+### How is Web Unblocker different from a plain proxy?
+
+A plain proxy changes the address your request comes from and nothing else. Web Unblocker also picks
+the proxy type, generates a browser fingerprint, renders JavaScript, retries failures and keeps
+sessions — the work you would otherwise write and maintain yourself.
+
+### Do I have to change my scraper to use it?
+
+Usually not. It is used as a proxy, so the change is the endpoint, the credentials and ignoring the
+SSL certificate with `-k` or `--insecure`, as the Getting started section shows.
+
+### How do I get a screenshot instead of HTML?
+
+Send `x-oxylabs-render` with the value `png`. With `html` you get the rendered markup instead.
+
+### Can I use it with Selenium or Puppeteer?
+
+It is not designed for that. Web Unblocker renders pages itself, so driving it from your own
+headless browser works against the way it is built.
+
+### What am I billed for?
+
+Successfully extracted data, per GB — responses from the target with 2xx or 4xx status codes count
+as successful. Rates are on the [pricing page](https://oxylabs.io/products/web-unblocker/pricing?utm_source=github&utm_medium=referral&utm_content=web-unblocker&groupid=877).
+
+## Learn more
+
+- [Web Unblocker documentation](https://developers.oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=web-unblocker&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-unblocker/pricing?utm_source=github&utm_medium=referral&utm_content=web-unblocker&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=web-unblocker&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-unblocker&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-unblocker&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
